@@ -11,6 +11,7 @@
                   Coluna = coluna;
             }
 
+            // imprime no console os valores da linha e coluna
             public override string ToString()
             {
                   return Linha + ", " + Coluna;
