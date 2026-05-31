@@ -10,7 +10,11 @@ namespace xadrez
 
             public override string ToString()
             {
-                  return "T";
+                  if (Cor == Cor.Branca)
+                  {
+                        return " \u2656 ";
+                  }
+                  return " \u265c ";
             }
       }
 }

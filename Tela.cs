@@ -18,19 +18,22 @@ namespace xadrez_console
             {
                   for (int i = 0; i < tab.Linhas; i++)
                   {
+                        Console.Write(8 - i + " ");
                         for (int j = 0; j < tab.Colunas; j++)
                         {
-                              if (tab.Peca(i, j) == null)
+                              string casa = (i + j) % 2 == 0 ? " ⬜" : " ⬛";
+                              if (tab.Peca(i, j) != null)
                               {
-                                    Console.Write("- ");
+                                    Console.Write(tab.Peca(i, j));
                               }
                               else
                               {
-                                    Console.Write(tab.Peca(i, j) + " ");
+                                    Console.Write(casa);
                               }
                         }
                         Console.WriteLine();
                   }
+                  Console.WriteLine("   a  b  c  d  e  f  g  h");
             }
       }
 }

@@ -1,5 +1,4 @@
 ﻿using tabuleiro;
-
 namespace xadrez
 {
       class Rei : Peca
@@ -10,7 +9,11 @@ namespace xadrez
 
             public override string ToString()
             {
-                  return "R";
+                  if (Cor == Cor.Branca)
+                  {
+                        return " \u265A ";
+                  }
+                  return " \u2654 ";
             }
       }
 }
