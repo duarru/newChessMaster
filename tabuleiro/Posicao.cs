@@ -11,6 +11,12 @@
                   Coluna = coluna;
             }
 
+            public void DefinirValores(int linha, int coluna)
+            {
+                  Linha = linha;
+                  Coluna = coluna;
+            }
+
             /// <summary> imprime no console os valores da linha e coluna</summary>
             /// <returns>linha e coluna</returns>
             public override string ToString()
