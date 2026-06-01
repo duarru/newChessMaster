@@ -1,4 +1,5 @@
 ﻿using tabuleiro;
+using xadrez;
 namespace xadrez_console
 {
       class Tela
@@ -21,7 +22,7 @@ namespace xadrez_console
                         Console.Write(8 - i + " ");
                         for (int j = 0; j < tab.Colunas; j++)
                         {
-                              string casa = (i + j) % 2 == 0 ? " ⬜" : " ⬛";
+                              string casa = (i + j) % 2 == 0 ? " \u2b1c" : " \u2b1b"; // quadrado branco e preto
                               if (tab.Peca(i, j) != null)
                               {
                                     Console.Write(tab.Peca(i, j));
@@ -34,6 +35,16 @@ namespace xadrez_console
                         Console.WriteLine();
                   }
                   Console.WriteLine("   a  b  c  d  e  f  g  h");
+            }
+
+            /// <summary>Leitura da posição da peça pelo console</summary>
+            /// <returns>uma nova posição</returns>
+            public static PosicaoXadrez LerPosicaoXadrez()
+            {
+                  string s = Console.ReadLine();
+                  char coluna = s[0];
+                  int linha = int.Parse(s[1] + "");
+                  return new PosicaoXadrez(coluna, linha);
             }
       }
 }

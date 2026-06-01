@@ -45,6 +45,21 @@ namespace tabuleiro
                   p.Posicao = pos;
             }
 
+            /// <summary>Retira peça do tabuleiro</summary>
+            /// <param name="pos"></param>
+            /// <returns>null</returns>
+            public Peca RetirarPeca(Posicao pos)
+            {
+                  if(Peca(pos) == null)
+                  {
+                        return null;
+                  }
+                  Peca aux = Peca(pos);
+                  aux.Posicao = null;
+                  Pecas[pos.Linha, pos.Coluna] = null;
+                  return aux;
+            }
+
             /// <summary>Existe uma peça em determinada posição</summary>
             /// <param name="pos"></param>
             /// <returns></returns>

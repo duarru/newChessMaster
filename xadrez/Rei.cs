@@ -11,9 +11,9 @@ namespace xadrez
             {
                   if (Cor == Cor.Branca)
                   {
-                        return " \u265A ";
+                        return " \u2654 ";
                   }
-                  return " \u2654 ";
+                  return " \u265a ";
             }
       }
 }
