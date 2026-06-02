@@ -25,6 +25,32 @@
                   QtdMovimentos++;
             }
 
+            /// <summary>Existe movimento possiveis</summary>
+            /// <returns>true ou false</returns>
+            public bool ExiteMovimentosPossiveis()
+            {
+                  bool[,] mat = MovimentosPossiveis();
+                  for (int i = 0; i < Tab.Linhas; i++)
+                  {
+                        for (int j = 0; j < Tab.Colunas; j++)
+                        {
+                              if (mat[i, j])
+                              {
+                                    return true;
+                              }
+                        }
+                  }
+                  return false;
+            }
+
+            /// <summary>Pode mover para determinado ponto</summary>
+            /// <param name="pos"></param>
+            /// <returns></returns>
+            public bool PodeMoverPara(Posicao pos)
+            {
+                  return MovimentosPossiveis()[pos.Linha, pos.Coluna];
+            }
             public abstract bool[,] MovimentosPossiveis();
+            protected abstract bool PodeMover(Posicao pos);
       }
 }

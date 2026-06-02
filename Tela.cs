@@ -22,19 +22,28 @@ namespace xadrez_console
                         Console.Write(8 - i + " ");
                         for (int j = 0; j < tab.Colunas; j++)
                         {
-                              string casa = (i + j) % 2 == 0 ? " \u2b1c" : " \u2b1b"; // quadrado branco e preto
-                              if (tab.Peca(i, j) != null)
-                              {
-                                    Console.Write(tab.Peca(i, j));
-                              }
-                              else
-                              {
-                                    Console.Write(casa);
-                              }
+                              ImprimirPeca(i, j, tab.Peca(i, j));
                         }
                         Console.WriteLine();
                   }
                   Console.WriteLine("   a  b  c  d  e  f  g  h");
+            }
+
+            /// <summary>Imprime a peça ou a casa</summary>
+            /// <param name="i"></param>
+            /// <param name="j"></param>
+            /// <param name="peca"></param>
+            public static void ImprimirPeca(int i, int j, Peca peca)
+            {
+                  string casa = i+j % 2 == 0 ? " \u2b1c" : " \u2b1b"; // quadrado branco e preto
+                  if (peca != null)
+                  {
+                        Console.Write(peca);
+                  }
+                  else
+                  {
+                        Console.Write(casa);
+                  }
             }
 
             /// <summary>Imprime o tabuleiro

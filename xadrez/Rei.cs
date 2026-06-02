@@ -6,13 +6,12 @@ namespace xadrez
             public Rei(Tabuleiro tab, Cor cor) : base(tab, cor)
             {
             }
-
-            private bool PodeMover(Posicao pos)
+            protected override bool PodeMover(Posicao pos)
             {
                   Peca p = Tab.Peca(pos);
                   return p == null || p.Cor != Cor;
             }
-
+            
             public override string ToString()
             {
                   if (Cor == Cor.Branca)
