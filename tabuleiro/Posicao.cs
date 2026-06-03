@@ -11,6 +11,10 @@
                   Coluna = coluna;
             }
 
+            /// <summary>Valores da posição
+            /// </summary>
+            /// <param name="linha"></param>
+            /// <param name="coluna"></param>
             public void DefinirValores(int linha, int coluna)
             {
                   Linha = linha;

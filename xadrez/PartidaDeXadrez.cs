@@ -4,7 +4,6 @@ namespace xadrez
 {
       class PartidaDeXadrez
       {
-
             public Tabuleiro Tab { get; private set; }
             public int Turno { get; private set; }
             public Cor JogadorAtual { get; private set; }
@@ -30,6 +29,9 @@ namespace xadrez
                   Tab.ColocarPeca(p, destino);
             }
 
+            /// <summary>Executa o movimento acrescenta turno e muda o jogador</summary>
+            /// <param name="origem"></param>
+            /// <param name="destino"></param>
             public void RealizaJogada(Posicao origem, Posicao destino)
             {
                   ExecutarMovimento(origem, destino);
@@ -37,6 +39,7 @@ namespace xadrez
                   MudarJogador();
             }
 
+            /// <summary>Verifica vez do jogador</summary>
             public void MudarJogador()
             {
                   if(JogadorAtual == Cor.Branca)
@@ -49,6 +52,9 @@ namespace xadrez
                   }
             }
 
+            /// <summary>Valida a posição da peça</summary>
+            /// <param name="pos"></param>
+            /// <exception cref="TabuleiroException">mensagem de exceção</exception>
             public void ValidarPosicaoDeOrigem(Posicao pos)
             {
                   if(Tab.Peca(pos) == null)
@@ -65,6 +71,10 @@ namespace xadrez
                   }
             }
 
+            /// <summary>Verifica posição de destino inválida</summary>
+            /// <param name="origem"></param>
+            /// <param name="destino"></param>
+            /// <exception cref="TabuleiroException">mensagem de exceção de destino inválido</exception>
             public void ValidarPosicaoDeDestino(Posicao origem, Posicao destino)
             {
                   if (!Tab.Peca(origem).PodeMoverPara(destino))

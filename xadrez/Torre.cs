@@ -6,14 +6,17 @@ namespace xadrez
       {
             public Torre(Tabuleiro tab, Cor cor) : base(tab, cor)
             {
+                  Nome = "Torre";
             }
 
+            /// <summary>Recebe a posição retorna verdadeiro se nulo ou a cor da peça diferente</summary>
+            /// <param name="pos"></param>
+            /// <returns></returns>
             protected override bool PodeMover(Posicao pos)
             {
                   Peca p = Tab.Peca(pos);
                   return p == null || p.Cor != Cor;
             }
-
 
             public override string ToString()
             {
@@ -24,6 +27,8 @@ namespace xadrez
                   return " \u265c ";
             }
 
+            /// <summary>Movimento especifico da torre</summary>
+            /// <returns></returns>
             public override bool[,] MovimentosPossiveis()
             {
                   bool[,] mat = new bool[Tab.Linhas, Tab.Colunas];

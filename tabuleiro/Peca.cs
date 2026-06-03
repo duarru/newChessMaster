@@ -3,14 +3,14 @@
       abstract class Peca
       {
             public Posicao Posicao { get; set; }
-
             /// <summary>
             /// protected da acesso para essa classe e as sub classes dela.
             /// </summary>
+            public string Nome { get;  protected set; }
             public Cor Cor { get; protected set; }
             public int QtdMovimentos { get; protected set; }
             public Tabuleiro Tab { get; protected set; }
-
+           
             public Peca(Tabuleiro tab, Cor cor)
             {
                   Posicao = null;
@@ -50,6 +50,10 @@
             {
                   return MovimentosPossiveis()[pos.Linha, pos.Coluna];
             }
+            /// <summary>
+            /// Identifica a movimentação de cada peça, onde pode 
+            /// </summary>
+            /// <returns></returns>
             public abstract bool[,] MovimentosPossiveis();
             protected abstract bool PodeMover(Posicao pos);
       }

@@ -13,6 +13,8 @@ namespace xadrez
                   Linha = linha;
             }
 
+            /// <summary>Retorna posição de um jogo de xadrez fisico</summary>
+            /// <returns></returns>
             public Posicao ToPosicao()
             {
                   return new Posicao(8 - Linha, Coluna - 'a');

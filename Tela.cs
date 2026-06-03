@@ -20,6 +20,7 @@ namespace xadrez_console
                   for (int i = 0; i < tab.Linhas; i++)
                   {
                         Console.Write(8 - i + " ");
+
                         for (int j = 0; j < tab.Colunas; j++)
                         {
                               ImprimirPeca(i, j, tab.Peca(i, j));
@@ -35,7 +36,7 @@ namespace xadrez_console
             /// <param name="peca"></param>
             public static void ImprimirPeca(int i, int j, Peca peca)
             {
-                  string casa = i+j % 2 == 0 ? " \u2b1c" : " \u2b1b"; // quadrado branco e preto
+                  string casa = (i + j) % 2 == 0 ? " \u2b1c" : " \u2b1b"; // quadrado branco e preto
                   if (peca != null)
                   {
                         Console.Write(peca);
@@ -46,16 +47,7 @@ namespace xadrez_console
                   }
             }
 
-            /// <summary>Imprime o tabuleiro
-            /// - - - - - - - -
-            /// - - - - - - - -
-            /// - - - - - - - -
-            /// - - - - - - - -
-            /// - - - - - - - -
-            /// - - - - - - - - 
-            /// - - - - - - - - 
-            /// - - - - - - - -
-            /// </summary>
+            /// <summary>Imprime o tabuleiro e os possíveis movimentos da peça selecionada</summary>
             /// <param name="tab"></param>
             public static void ImprimirTabuleiro(Tabuleiro tab, bool[,] posicoesPossiveis)
             {
@@ -67,16 +59,7 @@ namespace xadrez_console
                         for (int j = 0; j < tab.Colunas; j++)
                         {
                               Console.BackgroundColor = posicoesPossiveis[i, j] ? fundoAlterado : fundoOriginal;
-                              string casa = (i + j) % 2 == 0 ? " \u2b1c" : " \u2b1b"; // quadrado branco e preto
-
-                              if (tab.Peca(i, j) != null)
-                              {
-                                    Console.Write(tab.Peca(i, j));
-                              }
-                              else
-                              {
-                                    Console.Write(casa);
-                              }
+                              ImprimirPeca(i, j, tab.Peca(i, j));
                               Console.BackgroundColor = fundoOriginal;
                         }
                         Console.WriteLine();

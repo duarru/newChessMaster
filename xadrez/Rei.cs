@@ -5,13 +5,18 @@ namespace xadrez
       {
             public Rei(Tabuleiro tab, Cor cor) : base(tab, cor)
             {
+                  Nome = "Rei";
             }
+
+            /// <summary>Pode mover a peça</summary>
+            /// <param name="pos"></param>
+            /// <returns></returns>
             protected override bool PodeMover(Posicao pos)
             {
                   Peca p = Tab.Peca(pos);
                   return p == null || p.Cor != Cor;
             }
-            
+
             public override string ToString()
             {
                   if (Cor == Cor.Branca)
@@ -21,6 +26,9 @@ namespace xadrez
                   return " \u265a ";
             }
 
+            /// <summary> Movimentacao da peça Rei
+            /// </summary>
+            /// <returns>movimento do rei</returns>
             public override bool[,] MovimentosPossiveis()
             {
                   bool[,] mat = new bool[Tab.Linhas, Tab.Colunas];
