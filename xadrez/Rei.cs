@@ -21,9 +21,9 @@ namespace xadrez
             {
                   if (Cor == Cor.Branca)
                   {
-                        return " \u2654 ";
+                        return " \u265a ";
                   }
-                  return " \u265a ";
+                  return " \u2654 ";
             }
 
             /// <summary> Movimentacao da peça Rei

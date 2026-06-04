@@ -4,6 +4,37 @@ namespace xadrez_console
 {
       class Tela
       {
+            public static void ImprimirPartida(PartidaDeXadrez partida)
+            {
+                  Console.Clear();
+                  Tela.ImprimirTabuleiro(partida.Tab);
+                  Console.WriteLine();
+                  ImprimirPecasCapturadas(partida);
+                  Console.WriteLine();
+                  Console.WriteLine("Turno: " + partida.Turno);
+                  Console.WriteLine("Aguardando jogada... " + partida.JogadorAtual);
+                  Console.WriteLine();
+            }
+
+            public static void ImprimirPecasCapturadas(PartidaDeXadrez partida)
+            {
+                  Console.WriteLine("Peças capturadas: ");
+                  Console.Write("Brancas: ");
+                  ImprimirConjunto(partida.PecasCapturadas(Cor.Branca));
+                  Console.WriteLine();
+                  Console.Write("Pretas: ");
+                  ImprimirConjunto(partida.PecasCapturadas(Cor.Preta));
+            }
+
+            public static void ImprimirConjunto(HashSet<Peca> conjunto)
+            {
+                  Console.Write('[');
+                  foreach (Peca x in conjunto)
+                  {
+                        Console.Write(x + " ");
+                  }
+                  Console.Write(']');
+            }
             /// <summary>Imprime o tabuleiro
             /// - - - - - - - -
             /// - - - - - - - -

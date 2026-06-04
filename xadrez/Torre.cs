@@ -22,9 +22,9 @@ namespace xadrez
             {
                   if (Cor == Cor.Branca)
                   {
-                        return " \u2656 ";
+                        return " \u265c ";
                   }
-                  return " \u265c ";
+                  return " \u2656 ";
             }
 
             /// <summary>Movimento especifico da torre</summary>
