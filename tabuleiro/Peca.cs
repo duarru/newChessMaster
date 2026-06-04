@@ -25,6 +25,12 @@
                   QtdMovimentos++;
             }
 
+            /// <summary>Decrementa quantidade no movimento</summary>
+            public void DecrementarQtdMovimentos()
+            {
+                  QtdMovimentos--;
+            }
+
             /// <summary>Existe movimento possiveis</summary>
             /// <returns>true ou false</returns>
             public bool ExiteMovimentosPossiveis()

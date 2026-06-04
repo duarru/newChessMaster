@@ -10,12 +10,15 @@ namespace xadrez
             public bool Terminada { get; private set; }
             public HashSet<Peca> Pecas { get; set; }
             public HashSet<Peca> Capturadas { get; set; }
+            public bool Xeque { get; private set; }
+
             public PartidaDeXadrez()
             {
                   Tab = new Tabuleiro(8, 8);
                   Turno = 1;
                   JogadorAtual = Cor.Branca;
                   Terminada = false;
+                  Xeque = false;
                   Pecas = new HashSet<Peca>();
                   Capturadas = new HashSet<Peca>();
                   ColocarPecas();
@@ -24,7 +27,7 @@ namespace xadrez
             /// <summary>Retira a peça de sua posição de origem e coloca no destino</summary>
             /// <param name="origem"></param>
             /// <param name="destino"></param>
-            public void ExecutarMovimento(Posicao origem, Posicao destino)
+            public Peca ExecutarMovimento(Posicao origem, Posicao destino)
             {
                   Peca p = Tab.RetirarPeca(origem);
                   p.IncrementarQtdMovimentos();
@@ -34,6 +37,25 @@ namespace xadrez
                   {
                         Capturadas.Add(pecaCapturada);
                   }
+                  return pecaCapturada;
+            }
+
+            /// <summary>
+            /// Recoloca a peça em sua posicao de origem quando seu Rei está em Xeque
+            /// </summary>
+            /// <param name="origem"></param>
+            /// <param name="destino"></param>
+            /// <param name="pecaCapturada">retorna para sua origem</param>
+            public void DesfazMovimento(Posicao origem, Posicao destino, Peca pecaCapturada)
+            {
+                  Peca p = Tab.RetirarPeca(destino);
+                  p.DecrementarQtdMovimentos();
+                  if (pecaCapturada != null)
+                  {
+                        Tab.ColocarPeca(pecaCapturada, destino);
+                        Capturadas.Remove(pecaCapturada);
+                  }
+                  Tab.ColocarPeca(p, origem);
             }
 
             /// <summary>Executa o movimento acrescenta turno e muda o jogador</summary>
@@ -41,7 +63,23 @@ namespace xadrez
             /// <param name="destino"></param>
             public void RealizaJogada(Posicao origem, Posicao destino)
             {
-                  ExecutarMovimento(origem, destino);
+                  Peca pecaCapturada = ExecutarMovimento(origem, destino);
+
+                  if (EstaEmXeque(JogadorAtual))
+                  {
+                        DesfazMovimento(origem, destino, pecaCapturada);
+                        throw new TabuleiroException("Você não pode se colocar em Xeque!");
+                  }
+
+                  if (EstaEmXeque(adversaria(JogadorAtual)))
+                  {
+                        Xeque = true;
+                  }
+                  else
+                  {
+                        Xeque = false;
+                  }
+
                   Turno++;
                   MudarJogador();
             }
@@ -123,6 +161,58 @@ namespace xadrez
                   return aux;
             }
 
+            /// <summary>Peça adversaria</summary>
+            /// <param name="cor"></param>
+            /// <returns>com base na cor</returns>
+            private Cor adversaria(Cor cor)
+            {
+                  if (cor == Cor.Branca)
+                  {
+                        return Cor.Preta;
+                  }
+                  else
+                  {
+                        return Cor.Branca;
+                  }
+            }
+
+            /// <summary>Peça em Xeque</summary>
+            /// <param name="cor"></param>
+            /// <returns>verdadeiro ou falso</returns>
+            /// <exception cref="TabuleiroException"></exception>
+            public bool EstaEmXeque(Cor cor)
+            {
+                  Peca R = Rei(cor);
+                  if (R == null)
+                  {
+                        throw new TabuleiroException("Não tem rei da cor " + cor + " no tabuleiro");
+                  }
+                  foreach (Peca x in PecasEmJogo(adversaria(cor)))
+                  {
+                        bool[,] mat = x.MovimentosPossiveis();
+                        if (mat[R.Posicao.Linha, R.Posicao.Coluna])
+                        {
+                              return true;
+                        }
+                  }
+                  return false;
+            }
+
+            /// <summary>A peça é um rei?</summary>
+            /// <param name="cor"></param>
+            /// <returns>verdadeiro ou falso</returns>
+            private Peca Rei(Cor cor)
+            {
+                  foreach (Peca x in PecasEmJogo(cor))
+                  {
+                        if (x is Rei)
+                        {
+                              return x;
+                        }
+                  }
+                  return null;
+            }
+
             public void ColocarNovaPeca(char coluna, int linha, Peca peca)
             {
                   Tab.ColocarPeca(peca, new PosicaoXadrez(coluna, linha).ToPosicao());
@@ -142,8 +232,8 @@ namespace xadrez
                   ColocarNovaPeca('e', 1, new Torre(Tab, Cor.Branca));
 
                   ColocarNovaPeca('c', 8, new Torre(Tab, Cor.Preta));
-                  ColocarNovaPeca('c', 7,new Torre(Tab, Cor.Preta));
-                  ColocarNovaPeca('d', 7, new Torre(Tab,Cor.Preta ));
+                  ColocarNovaPeca('c', 7, new Torre(Tab, Cor.Preta));
+                  ColocarNovaPeca('d', 7, new Torre(Tab, Cor.Preta));
                   ColocarNovaPeca('d', 8, new Rei(Tab, Cor.Preta));
                   ColocarNovaPeca('e', 7, new Torre(Tab, Cor.Preta));
                   ColocarNovaPeca('e', 8, new Torre(Tab, Cor.Preta));
