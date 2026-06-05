@@ -130,7 +130,7 @@ namespace xadrez
             /// <exception cref="TabuleiroException">mensagem de exceção de destino inválido</exception>
             public void ValidarPosicaoDeDestino(Posicao origem, Posicao destino)
             {
-                  if (!Tab.Peca(origem).PodeMoverPara(destino))
+                  if (!Tab.Peca(origem).MovimentoPossivel(destino))
                   {
                         throw new TabuleiroException("Posição de destino inválida");
                   }
@@ -256,13 +256,15 @@ namespace xadrez
                   return null;
             }
 
+            /// <summary>Coloca peças no tabuleiro </summary>
+            /// <param name="coluna"></param>
+            /// <param name="linha"></param>
+            /// <param name="peca"></param>
             public void ColocarNovaPeca(char coluna, int linha, Peca peca)
             {
                   Tab.ColocarPeca(peca, new PosicaoXadrez(coluna, linha).ToPosicao());
                   Pecas.Add(peca);
             }
-
-
 
             /// <summary>Peças iniciais no tabuleiro</summary>
             private void ColocarPecas()

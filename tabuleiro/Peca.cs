@@ -52,7 +52,7 @@
             /// <summary>Pode mover para determinado ponto</summary>
             /// <param name="pos"></param>
             /// <returns></returns>
-            public bool PodeMoverPara(Posicao pos)
+            public bool MovimentoPossivel(Posicao pos)
             {
                   return MovimentosPossiveis()[pos.Linha, pos.Coluna];
             }
