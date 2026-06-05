@@ -80,8 +80,16 @@ namespace xadrez
                         Xeque = false;
                   }
 
-                  Turno++;
-                  MudarJogador();
+                  if (TesteXequeMate(adversaria(JogadorAtual)))
+                  {
+                        Terminada = true;
+                  }
+                  else
+                  {
+                        Turno++;
+                        MudarJogador();
+                  }
+
             }
 
             /// <summary>Verifica vez do jogador</summary>
@@ -196,6 +204,41 @@ namespace xadrez
                         }
                   }
                   return false;
+            }
+
+            /// <summary>Xequemate se não tiver nenhum movimento possivel</summary>
+            /// <param name="cor"></param>
+            /// <returns>verdadeiro ou falso</returns>
+            public bool TesteXequeMate(Cor cor)
+            {
+                  if (!EstaEmXeque(cor))
+                  {
+                        return false;
+                  }
+
+                  foreach (Peca x in PecasEmJogo(cor))
+                  {
+                        bool[,] mat = x.MovimentosPossiveis();
+                        for (int i = 0; i < Tab.Linhas; i++)
+                        {
+                              for (int j = 0; j < Tab.Colunas; j++)
+                              {
+                                    if (mat[i, j])
+                                    {
+                                          Posicao origem = x.Posicao;
+                                          Posicao destino = new Posicao(i, j);
+                                          Peca pecaCapturada = ExecutarMovimento(origem, destino);
+                                          bool testeXeque = EstaEmXeque(cor);
+                                          DesfazMovimento(origem, destino, pecaCapturada);
+                                          if (!testeXeque)
+                                          {
+                                                return false;
+                                          }
+                                    }
+                              }
+                        }
+                  }
+                  return true;
             }
 
             /// <summary>A peça é um rei?</summary>

@@ -12,14 +12,27 @@ namespace xadrez_console
                   ImprimirPecasCapturadas(partida);
                   Console.WriteLine();
                   Console.WriteLine("Turno: " + partida.Turno);
-                  Console.WriteLine("Aguardando jogada... " + partida.JogadorAtual);
-                  Console.WriteLine();
-                  if (partida.Xeque)
+
+                  if (!partida.Terminada)
                   {
-                        Console.WriteLine("╔════════════════╗");
-                        Console.WriteLine("║ ⚠  Xeque!!! ⚠  ║");
-                        Console.WriteLine("╚════════════════╝");
+                        Console.WriteLine("Aguardando jogada... " + partida.JogadorAtual);
+                        Console.WriteLine();
+                        if (partida.Xeque)
+                        {
+                              Console.WriteLine("╔════════════════╗");
+                              Console.WriteLine("║ ⚠  XEQUE!!! ⚠  ║");
+                              Console.WriteLine("╚════════════════╝");
+                        }
                   }
+                  else
+                  {
+                        Console.WriteLine("╔════════════════════╗");
+                        Console.WriteLine("║ 💀 XEQUEMATE!!!💀  ║");
+                        Console.WriteLine("╚════════════════════╝");
+
+                        Console.WriteLine("Vencedor " + partida.JogadorAtual);
+                  }
+
 
             }
 
