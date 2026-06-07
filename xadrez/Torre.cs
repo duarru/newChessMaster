@@ -20,7 +20,7 @@ namespace xadrez
 
             public override string ToString()
             {
-                  if (Cor == Cor.Branca)
+                  if (Cor == Cor.Preta)
                   {
                         return " \u265c ";
                   }

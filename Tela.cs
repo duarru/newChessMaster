@@ -16,7 +16,6 @@ namespace xadrez_console
                   if (!partida.Terminada)
                   {
                         Console.WriteLine("Aguardando jogada... " + partida.JogadorAtual);
-                        Console.WriteLine();
                         if (partida.Xeque)
                         {
                               Console.WriteLine("╔════════════════╗");
@@ -68,15 +67,19 @@ namespace xadrez_console
             /// <param name="tab"></param>
             public static void ImprimirTabuleiro(Tabuleiro tab)
             {
+                  ConsoleColor fundoBranco = ConsoleColor.White;
+                  ConsoleColor fundoPreto = ConsoleColor.DarkGray;
                   for (int i = 0; i < tab.Linhas; i++)
                   {
                         Console.Write(8 - i + " ");
 
                         for (int j = 0; j < tab.Colunas; j++)
                         {
-                              ImprimirPeca(i, j, tab.Peca(i, j));
+                              Console.BackgroundColor = i % 2 != 0 && j % 2 != 0 || i % 2 == 0 && j % 2 == 0 ? fundoBranco : fundoPreto;
+                              ImprimirPeca(tab.Peca(i, j));
                         }
                         Console.WriteLine();
+                        Console.ResetColor();
                   }
                   Console.WriteLine("   a  b  c  d  e  f  g  h");
             }
@@ -85,38 +88,46 @@ namespace xadrez_console
             /// <param name="i"></param>
             /// <param name="j"></param>
             /// <param name="peca"></param>
-            public static void ImprimirPeca(int i, int j, Peca peca)
+            public static void ImprimirPeca(Peca peca)
             {
-                  string casa = (i + j) % 2 == 0 ? " \u2b1c" : " \u2b1b"; // quadrado branco e preto
                   if (peca != null)
                   {
                         Console.Write(peca);
                   }
                   else
                   {
-                        Console.Write(casa);
+                        Console.Write("   ");
                   }
             }
 
-            /// <summary>Imprime o tabuleiro e os possíveis movimentos da peça selecionada</summary>
+            /// <summary>(Sobrecarca)Imprime o tabuleiro e os possíveis movimentos da peça selecionada</summary>
             /// <param name="tab"></param>
             public static void ImprimirTabuleiro(Tabuleiro tab, bool[,] posicoesPossiveis)
             {
-                  ConsoleColor fundoOriginal = Console.BackgroundColor;
-                  ConsoleColor fundoAlterado = ConsoleColor.DarkGray;
+
+                  ConsoleColor fundoBranco = ConsoleColor.White;
+                  ConsoleColor fundoPreto = ConsoleColor.DarkGray;
+                  ConsoleColor fundoVerde = ConsoleColor.Green;
+                  ConsoleColor fundoVerdeEscuro = ConsoleColor.DarkGreen;
+
                   for (int i = 0; i < tab.Linhas; i++)
                   {
                         Console.Write(8 - i + " ");
                         for (int j = 0; j < tab.Colunas; j++)
                         {
-                              Console.BackgroundColor = posicoesPossiveis[i, j] ? fundoAlterado : fundoOriginal;
-                              ImprimirPeca(i, j, tab.Peca(i, j));
-                              Console.BackgroundColor = fundoOriginal;
+                              Console.BackgroundColor = i % 2 != 0 && j % 2 != 0 || i % 2 == 0 && j % 2 == 0 ? fundoBranco : fundoPreto;
+                              ConsoleColor Original = Console.BackgroundColor;
+                              Console.BackgroundColor = i % 2 != 0 && j % 2 != 0 || i % 2 == 0 && j % 2 == 0 ? fundoVerde : fundoVerdeEscuro;
+                              ConsoleColor Alterado = Console.BackgroundColor;
+                              Console.BackgroundColor = posicoesPossiveis[i, j] ? Alterado : Original;
+                              ImprimirPeca(tab.Peca(i, j));
+                              Console.ResetColor();
                         }
                         Console.WriteLine();
                   }
+
                   Console.WriteLine("   a  b  c  d  e  f  g  h");
-                  Console.BackgroundColor = fundoOriginal;
+                  Console.ResetColor();
             }
 
             /// <summary>Leitura da posição da peça pelo console</summary>

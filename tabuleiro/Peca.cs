@@ -59,8 +59,9 @@
             /// <summary>
             /// Identifica a movimentação de cada peça, onde pode 
             /// </summary>
-            /// <returns></returns>
-            public abstract bool[,] MovimentosPossiveis();
+            /// <returns></returns>            
+            
             protected abstract bool PodeMover(Posicao pos);
+            public abstract bool[,] MovimentosPossiveis();
       }
 }

@@ -10,7 +10,7 @@ namespace xadrez
 
             /// <summary>Pode mover a peça</summary>
             /// <param name="pos"></param>
-            /// <returns></returns>
+            /// <returns>se posição vazia ou peça de cor oposta(captura)</returns>
             protected override bool PodeMover(Posicao pos)
             {
                   Peca p = Tab.Peca(pos);
@@ -19,73 +19,71 @@ namespace xadrez
 
             public override string ToString()
             {
-                  if (Cor == Cor.Branca)
+                  if (Cor == Cor.Preta)
                   {
                         return " \u265a ";
                   }
                   return " \u2654 ";
             }
 
-            /// <summary> Movimentacao da peça Rei
-            /// </summary>
-            /// <returns>movimento do rei</returns>
+            /// <summary> Movimentos do Rei</summary>
+            /// <returns>matriz dos movimentos possiveis do rei</returns>
             public override bool[,] MovimentosPossiveis()
             {
                   bool[,] mat = new bool[Tab.Linhas, Tab.Colunas];
 
                   Posicao pos = new Posicao(0, 0);
 
-                  //acima
+                  //Norte ⬆️
                   pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna);
                   if (Tab.PosicaoValida(pos) && PodeMover(pos))
                   {
                         mat[pos.Linha, pos.Coluna] = true;
                   }
 
-                  //ne
+                  //Nordeste ↗
                   pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna + 1);
                   if (Tab.PosicaoValida(pos) && PodeMover(pos))
                   {
                         mat[pos.Linha, pos.Coluna] = true;
                   }
 
-                  //direita
-                  pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna + 1);
+                  //Leste ➡️
+                  pos.DefinirValores(Posicao.Linha, Posicao.Coluna + 1);
                   if (Tab.PosicaoValida(pos) && PodeMover(pos))
                   {
                         mat[pos.Linha, pos.Coluna] = true;
                   }
 
-                  //se
+                  //Sudeste ↘ 
                   pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna + 1);
                   if (Tab.PosicaoValida(pos) && PodeMover(pos))
                   {
                         mat[pos.Linha, pos.Coluna] = true;
                   }
 
-                  //abaixo
+                  //Sul ⬇️
                   pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna);
                   if (Tab.PosicaoValida(pos) && PodeMover(pos))
                   {
                         mat[pos.Linha, pos.Coluna] = true;
                   }
 
-                  //so
+                  //Sudoeste ↙️
                   pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna - 1);
-                  if(Tab.PosicaoValida(pos) && PodeMover(pos))
+                  if (Tab.PosicaoValida(pos) && PodeMover(pos))
                   {
                         mat[pos.Linha, pos.Coluna] = true;
                   }
-
-                  //esquerda
+                  //Oeste ⬅️
                   pos.DefinirValores(Posicao.Linha, Posicao.Coluna - 1);
                   if (Tab.PosicaoValida(pos) && PodeMover(pos))
                   {
                         mat[pos.Linha, pos.Coluna] = true;
                   }
 
-                  //acima
-                  pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna -1);
+                  //Noroest ↖
+                  pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna - 1);
                   if (Tab.PosicaoValida(pos) && PodeMover(pos))
                   {
                         mat[pos.Linha, pos.Coluna] = true;
