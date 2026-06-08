@@ -37,6 +37,27 @@ namespace xadrez
                   {
                         Capturadas.Add(pecaCapturada);
                   }
+
+                  //#jogada especial roque do rei (lado rei)
+                  if (p is Rei && destino.Coluna == origem.Coluna + 2)
+                  {
+                        Posicao origemTorreParaRei = new Posicao(origem.Linha, origem.Coluna + 3);
+                        Posicao destinoTorreParaRei = new Posicao(origem.Linha, origem.Coluna + 1);
+                        Peca torre = Tab.RetirarPeca(origemTorreParaRei);
+                        torre.IncrementarQtdMovimentos();
+                        Tab.ColocarPeca(torre, destinoTorreParaRei);
+                  }
+
+                  //#jogada especial roque do rei (lado rainha)
+                  if (p is Rei && destino.Coluna == origem.Coluna - 2)
+                  {
+                        Posicao origemTorreParaRei = new Posicao(origem.Linha, origem.Coluna - 4);
+                        Posicao destinoTorreParaRei = new Posicao(origem.Linha, origem.Coluna - 1);
+                        Peca torre = Tab.RetirarPeca(origemTorreParaRei);
+                        torre.IncrementarQtdMovimentos();
+                        Tab.ColocarPeca(torre, destinoTorreParaRei);
+                  }
+
                   return pecaCapturada;
             }
 
@@ -55,6 +76,27 @@ namespace xadrez
                         Tab.ColocarPeca(pecaCapturada, destino);
                         Capturadas.Remove(pecaCapturada);
                   }
+
+                  //#desfaz jogada especial roque do rei (lado rei)
+                  if (p is Rei && destino.Coluna == origem.Coluna + 2)
+                  {
+                        Posicao origemTorreParaRei = new Posicao(origem.Linha, origem.Coluna + 3);
+                        Posicao destinoTorreParaRei = new Posicao(origem.Linha, origem.Coluna + 1);
+                        Peca torre = Tab.RetirarPeca(destinoTorreParaRei);
+                        torre.DecrementarQtdMovimentos();
+                        Tab.ColocarPeca(torre, origemTorreParaRei);
+                  }
+
+                  //#desfaz jogada especial roque do rei (lado rainha)
+                  if (p is Rei && destino.Coluna == origem.Coluna + 4)
+                  {
+                        Posicao origemTorreParaRei = new Posicao(origem.Linha, origem.Coluna + 4);
+                        Posicao destinoTorreParaRei = new Posicao(origem.Linha, origem.Coluna + 1);
+                        Peca torre = Tab.RetirarPeca(destinoTorreParaRei);
+                        torre.DecrementarQtdMovimentos();
+                        Tab.ColocarPeca(torre, origemTorreParaRei);
+                  }
+
                   Tab.ColocarPeca(p, origem);
             }
 
@@ -178,32 +220,7 @@ namespace xadrez
                   {
                         return Cor.Preta;
                   }
-                  else
-                  {
-                        return Cor.Branca;
-                  }
-            }
-
-            /// <summary>Peça em Xeque</summary>
-            /// <param name="cor"></param>
-            /// <returns>verdadeiro ou falso</returns>
-            /// <exception cref="TabuleiroException"></exception>
-            public bool EstaEmXeque(Cor cor)
-            {
-                  Peca R = Rei(cor);
-                  if (R == null)
-                  {
-                        throw new TabuleiroException("Não tem rei da cor " + cor + " no tabuleiro");
-                  }
-                  foreach (Peca x in PecasEmJogo(adversaria(cor)))
-                  {
-                        bool[,] mat = x.MovimentosPossiveis();
-                        if (mat[R.Posicao.Linha, R.Posicao.Coluna])
-                        {
-                              return true;
-                        }
-                  }
-                  return false;
+                  return Cor.Branca;
             }
 
             /// <summary>Xequemate se não tiver nenhum movimento possivel</summary>
@@ -244,7 +261,7 @@ namespace xadrez
             /// <summary>A peça é um rei?</summary>
             /// <param name="cor"></param>
             /// <returns>verdadeiro ou falso</returns>
-            private Peca Rei(Cor cor)
+            private Peca SouRei(Cor cor)
             {
                   foreach (Peca x in PecasEmJogo(cor))
                   {
@@ -254,6 +271,28 @@ namespace xadrez
                         }
                   }
                   return null;
+            }
+
+            /// <summary>Peça em Xeque</summary>
+            /// <param name="cor"></param>
+            /// <returns>verdadeiro ou falso</returns>
+            /// <exception cref="TabuleiroException"></exception>
+            public bool EstaEmXeque(Cor cor)
+            {
+                  Peca R = SouRei(cor);
+                  if (R == null)
+                  {
+                        throw new TabuleiroException("Não tem rei da cor " + cor + " no tabuleiro");
+                  }
+                  foreach (Peca x in PecasEmJogo(adversaria(cor)))
+                  {
+                        bool[,] mat = x.MovimentosPossiveis();
+                        if (mat[R.Posicao.Linha, R.Posicao.Coluna])
+                        {
+                              return true;
+                        }
+                  }
+                  return false;
             }
 
             /// <summary>Coloca peças no tabuleiro </summary>
@@ -273,7 +312,7 @@ namespace xadrez
                   ColocarNovaPeca('b', 1, new Cavalo(Tab, Cor.Branca));
                   ColocarNovaPeca('c', 1, new Bispo(Tab, Cor.Branca));
                   ColocarNovaPeca('d', 1, new Rainha(Tab, Cor.Branca));
-                  ColocarNovaPeca('e', 1, new Rei(Tab, Cor.Branca));
+                  ColocarNovaPeca('e', 1, new Rei(Tab, Cor.Branca, this));
                   ColocarNovaPeca('f', 1, new Bispo(Tab, Cor.Branca));
                   ColocarNovaPeca('g', 1, new Cavalo(Tab, Cor.Branca));
                   ColocarNovaPeca('h', 1, new Torre(Tab, Cor.Branca));
@@ -290,10 +329,10 @@ namespace xadrez
                   ColocarNovaPeca('b', 8, new Cavalo(Tab, Cor.Preta));
                   ColocarNovaPeca('c', 8, new Bispo(Tab, Cor.Preta));
                   ColocarNovaPeca('d', 8, new Rainha(Tab, Cor.Preta));
-                  ColocarNovaPeca('e', 8, new Rei(Tab, Cor.Preta));
+                  ColocarNovaPeca('e', 8, new Rei(Tab, Cor.Preta, this));
                   ColocarNovaPeca('f', 8, new Bispo(Tab, Cor.Preta));
-                  ColocarNovaPeca('g',8, new Cavalo(Tab, Cor.Preta));
-                  ColocarNovaPeca('h',8, new Torre(Tab, Cor.Preta));
+                  ColocarNovaPeca('g', 8, new Cavalo(Tab, Cor.Preta));
+                  ColocarNovaPeca('h', 8, new Torre(Tab, Cor.Preta));
                   ColocarNovaPeca('a', 7, new Peao(Tab, Cor.Preta));
                   ColocarNovaPeca('b', 7, new Peao(Tab, Cor.Preta));
                   ColocarNovaPeca('c', 7, new Peao(Tab, Cor.Preta));
@@ -301,7 +340,7 @@ namespace xadrez
                   ColocarNovaPeca('e', 7, new Peao(Tab, Cor.Preta));
                   ColocarNovaPeca('f', 7, new Peao(Tab, Cor.Preta));
                   ColocarNovaPeca('g', 7, new Peao(Tab, Cor.Preta));
-                  ColocarNovaPeca('h', 7,new Peao(Tab, Cor.Preta));
+                  ColocarNovaPeca('h', 7, new Peao(Tab, Cor.Preta));
 
             }
       }
