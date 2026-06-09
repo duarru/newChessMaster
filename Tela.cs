@@ -1,4 +1,5 @@
-﻿using tabuleiro;
+﻿using exceptions;
+using tabuleiro;
 using xadrez;
 namespace xadrez_console
 {
@@ -16,6 +17,7 @@ namespace xadrez_console
                   if (!partida.Terminada)
                   {
                         Console.WriteLine("Aguardando jogada... " + partida.JogadorAtual);
+                        Console.Write("Origem: ");
                         if (partida.Xeque)
                         {
                               Console.WriteLine("╔════════════════╗");
@@ -134,9 +136,24 @@ namespace xadrez_console
             /// <returns>uma nova posição</returns>
             public static PosicaoXadrez LerPosicaoXadrez()
             {
-                  string s = Console.ReadLine();
+
+                  string s = Console.ReadLine()?.Trim();
+                  if (string.IsNullOrEmpty(s))
+                  {
+                        throw new TabuleiroException("Você não digitou nenhuma posição.");
+                  }
+
+                  if (s.Length < 2)
+                  {
+                        throw new TabuleiroException("Posição inválida. Use o formato 'a1', 'e4', etc.");
+                  }
                   char coluna = s[0];
                   int linha = int.Parse(s[1] + "");
+                  
+                  if (coluna < 'a' || coluna > 'h' || linha < 1 || linha > 8)
+                  {
+                        throw new Exception("Posição fora do tabuleiro.");
+                  }
                   return new PosicaoXadrez(coluna, linha);
             }
       }

@@ -1,5 +1,4 @@
-﻿using System.Security;
-using System.Text;
+﻿using System.Text;
 using exceptions;
 using tabuleiro;
 using xadrez;
@@ -22,8 +21,6 @@ namespace xadrez_console
                               try
                               {
                                     Tela.ImprimirPartida(partida);
-
-                                    Console.Write("Origem: ");
                                     Posicao origem = Tela.LerPosicaoXadrez().ToPosicao();
                                     partida.ValidarPosicaoDeOrigem(origem);
                                     bool[,] posicoesPossiveis = partida.Tab.Peca(origem).MovimentosPossiveis();

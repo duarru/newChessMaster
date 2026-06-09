@@ -1,4 +1,5 @@
 ﻿using exceptions;
+using System.Threading.Channels;
 using tabuleiro;
 namespace xadrez
 {
@@ -62,12 +63,12 @@ namespace xadrez
 
                   //#jogada especial peao en passant
 
-                  if(p is Peao)
+                  if (p is Peao)
                   {
-                        if(origem.Coluna != destino.Coluna && pecaCapturada == null)
+                        if (origem.Coluna != destino.Coluna && pecaCapturada == null)
                         {
                               Posicao posP;
-                              if(p.Cor == Cor.Branca)
+                              if (p.Cor == Cor.Branca)
                               {
                                     posP = new Posicao(destino.Linha + 1, destino.Coluna);
                               }
@@ -119,13 +120,13 @@ namespace xadrez
                   }
 
                   //#desfaz jogada especia peao en passant
-                  if(p is Peao)
+                  if (p is Peao)
                   {
-                        if(origem.Coluna != destino.Coluna && pecaCapturada == VulneravelEnPassant)
+                        if (origem.Coluna != destino.Coluna && pecaCapturada == VulneravelEnPassant)
                         {
                               Peca peao = Tab.RetirarPeca(destino);
                               Posicao posP;
-                              if(peao.Cor == Cor.Branca)
+                              if (peao.Cor == Cor.Branca)
                               {
                                     posP = new Posicao(3, destino.Coluna);
                               }
@@ -154,6 +155,83 @@ namespace xadrez
                         throw new TabuleiroException("Você não pode se colocar em Xeque!");
                   }
 
+                  Peca p = Tab.Peca(destino);
+
+                  //# jogada especial peão promoção
+                  if (p is Peao)
+                  {
+                        if (p.Cor == Cor.Branca && destino.Linha == 0 || p.Cor == Cor.Preta && destino.Linha == 7)
+                        {
+                              p = Tab.RetirarPeca(destino);
+                              Pecas.Remove(p);
+                              
+                              Peca[] promocao = new Peca[4];
+                              promocao[0] = new Bispo(Tab, p.Cor);
+                              promocao[1] = new Cavalo(Tab, p.Cor);
+                              promocao[2] = new Torre(Tab, p.Cor);
+                              promocao[3] = new Rainha(Tab, p.Cor);
+
+                              string[] opcoes = p.Cor == Cor.Branca ? new string[] {
+                                    "\u2657 Bispo",
+                                    "\u2658 Cavalo",
+                                    "\u2656 Torre",
+                                    "\u2655 Rainha"
+                                } : new string[] {
+                                    "\u265d Bispo",
+                                    "\u265e Cavalo",
+                                    "\u265c Torre",
+                                    "\u265b Rainha"
+                                };
+                             
+                              int selecionado = 0;
+                              ConsoleKey tecla;
+
+                              do
+                              {
+                                    Console.Clear();
+                                    Console.WriteLine("\u26E8 Seu peão foi promovido \u26E8");
+
+                                    for (int i = 0; i < opcoes.Length; i++)
+                                    {
+                                          if (i == selecionado)
+                                          {
+                                                Console.ForegroundColor = ConsoleColor.DarkGreen;
+                                                Console.BackgroundColor = ConsoleColor.White;
+                                                Console.WriteLine($" ► {opcoes[i]} ");
+                                                Console.ResetColor();
+                                          }
+                                          else
+                                          {
+                                                Console.WriteLine($"   {opcoes[i]} ");
+                                          }
+                                    }
+
+                                    Console.WriteLine("\nUse ↑ ↓ para navegar | Enter para selecionar");
+
+                                    tecla = Console.ReadKey(true).Key;
+
+                                    switch (tecla)
+                                    {
+                                          case ConsoleKey.UpArrow:
+                                                selecionado = (selecionado - 1 + opcoes.Length) % opcoes.Length;
+                                                break;
+
+                                          case ConsoleKey.DownArrow:
+                                                selecionado = (selecionado + 1) % opcoes.Length;
+                                                break;
+                                    }
+
+                              } while (tecla != ConsoleKey.Enter);
+
+                              Console.Clear();
+                              Console.WriteLine($"Promovido para {opcoes[selecionado]}");
+                              Console.ReadKey();
+                              Peca escolhida = promocao[selecionado];
+                              Tab.ColocarPeca(escolhida, destino);
+                              Pecas.Add(escolhida);
+                        }
+                  }
+
                   if (EstaEmXeque(adversaria(JogadorAtual)))
                   {
                         Xeque = true;
@@ -173,10 +251,8 @@ namespace xadrez
                         MudarJogador();
                   }
 
-                  Peca p = Tab.Peca(destino);
-
                   //#jogadaespecial peão en passant
-                  if(p is Peao && (destino.Linha == origem.Linha - 2|| destino.Linha == origem.Linha + 2))
+                  if (p is Peao && (destino.Linha == origem.Linha - 2 || destino.Linha == origem.Linha + 2))
                   {
                         VulneravelEnPassant = p;
                   }
